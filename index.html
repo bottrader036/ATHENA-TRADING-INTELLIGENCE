@@ -1,0 +1,1524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b10">
+<title>ATHENA | Trading Intelligence</title>
+
+<style>
+:root{
+  --bg:#080b10;
+  --panel:#10151e;
+  --panel2:#151c26;
+  --border:#242d39;
+  --gold:#d8b45a;
+  --gold2:#f0d58b;
+  --green:#28d89a;
+  --red:#ff5c70;
+  --blue:#63a7ff;
+  --muted:#8995a6;
+  --text:#edf2f8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  min-height:100vh;
+}
+
+button,select{font:inherit}
+button{cursor:pointer}
+
+.app{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:235px;
+  background:#0b0f15;
+  border-right:1px solid var(--border);
+  padding:24px 15px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 8px 25px;
+}
+
+.logo{
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:#080b10;
+  font-size:24px;
+  font-weight:900;
+  background:linear-gradient(145deg,var(--gold2),var(--gold));
+  box-shadow:0 0 20px #d8b45a22;
+}
+
+.brand h1{
+  font-size:16px;
+  letter-spacing:2px;
+}
+
+.brand p{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-top:4px;
+}
+
+.nav-label{
+  color:#687486;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin:18px 10px 9px;
+}
+
+.nav-btn{
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:#9ba8b8;
+  padding:12px;
+  text-align:left;
+  border-radius:10px;
+  margin-bottom:5px;
+  display:flex;
+  gap:11px;
+  align-items:center;
+  font-size:13px;
+}
+
+.nav-btn:hover,.nav-btn.active{
+  background:#171d27;
+  color:var(--gold2);
+  border-color:#2d3541;
+}
+
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  padding:12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.sidebar-bottom strong{
+  font-size:12px;
+}
+
+.sidebar-bottom p{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:6px;
+  line-height:1.5;
+}
+
+/* MAIN */
+
+.main{
+  flex:1;
+  min-width:0;
+  padding:25px;
+  max-width:1600px;
+  margin:0 auto;
+  width:100%;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.topbar h2{
+  font-size:23px;
+  letter-spacing:.3px;
+}
+
+.topbar p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:6px;
+}
+
+.status{
+  border:1px solid #334139;
+  background:#101b17;
+  color:var(--green);
+  padding:9px 12px;
+  border-radius:30px;
+  font-size:11px;
+  white-space:nowrap;
+}
+
+.demo-banner{
+  padding:12px 14px;
+  border:1px solid #554523;
+  background:#211b10;
+  color:#e5c577;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:20px;
+}
+
+/* CARDS */
+
+.grid{
+  display:grid;
+  gap:15px;
+}
+
+.stats-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+}
+
+.stat-title{
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:12px;
+}
+
+.stat-value{
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+.stat-sub{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:9px;
+}
+
+.gold-text{color:var(--gold2)}
+.green-text{color:var(--green)}
+.red-text{color:var(--red)}
+.blue-text{color:var(--blue)}
+
+.section{
+  display:none;
+  animation:fade .2s ease;
+}
+
+.section.active{display:block}
+
+@keyframes fade{
+  from{opacity:.5;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:25px 0 15px;
+}
+
+.section-heading h3{
+  font-size:16px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* MARKET CARDS */
+
+.market-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.market-card{
+  cursor:pointer;
+  transition:.2s;
+}
+
+.market-card:hover{
+  border-color:#62512d;
+  transform:translateY(-2px);
+}
+
+.market-card.selected{
+  border-color:var(--gold);
+  box-shadow:0 0 15px #d8b45a10;
+}
+
+.market-name{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:600;
+  font-size:13px;
+}
+
+.market-symbol{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+}
+
+.market-price{
+  font-size:21px;
+  font-weight:700;
+  margin-top:19px;
+}
+
+.market-change{
+  font-size:11px;
+  margin-top:7px;
+}
+
+.mini-chart{
+  width:100%;
+  height:42px;
+  margin-top:12px;
+}
+
+/* ANALYSIS */
+
+.analysis-grid{
+  grid-template-columns:1.2fr .8fr;
+  margin-top:16px;
+}
+
+.panel-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+  gap:10px;
+}
+
+.panel-title h3{font-size:14px}
+
+.small-label{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.select{
+  background:#0b1017;
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:9px 11px;
+  border-radius:8px;
+  outline:none;
+}
+
+.chart-placeholder{
+  position:relative;
+  height:235px;
+  overflow:hidden;
+  background:
+    linear-gradient(#26313e44 1px,transparent 1px),
+    linear-gradient(90deg,#26313e44 1px,transparent 1px);
+  background-size:35px 35px;
+  border:1px solid #202936;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.chart-placeholder svg{
+  width:100%;
+  height:100%;
+}
+
+.chart-label{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#0a0e15dd;
+  border:1px solid var(--border);
+  padding:6px 8px;
+  font-size:10px;
+  border-radius:5px;
+  color:var(--gold2);
+}
+
+.chart-note{
+  position:absolute;
+  bottom:10px;
+  left:10px;
+  right:10px;
+  text-align:center;
+  font-size:10px;
+  color:#a0a9b7;
+  background:#080b10cc;
+  padding:7px;
+  border-radius:6px;
+}
+
+/* SIGNAL */
+
+.signal-box{
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#0b1017;
+  padding:15px;
+}
+
+.signal-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.signal-badge{
+  padding:8px 13px;
+  border-radius:8px;
+  background:#252a30;
+  color:#bdc5d0;
+  font-weight:800;
+  font-size:13px;
+}
+
+.signal-badge.buy{
+  color:var(--green);
+  background:#10251e;
+}
+
+.signal-badge.sell{
+  color:var(--red);
+  background:#28151b;
+}
+
+.signal-badge.wait{
+  color:var(--gold2);
+  background:#272115;
+}
+
+.signal-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+
+.level{
+  padding:12px;
+  background:var(--panel2);
+  border-radius:8px;
+}
+
+.level span{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.level strong{
+  display:block;
+  font-size:14px;
+  margin-top:7px;
+}
+
+.score-container{margin:20px 0}
+
+.score-head{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  margin-bottom:9px;
+}
+
+.score-bar{
+  height:7px;
+  background:#242c36;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.score-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#8f6b2b,var(--gold2));
+  transition:.5s;
+}
+
+.analysis-list{
+  display:grid;
+  gap:10px;
+  margin-top:15px;
+}
+
+.analysis-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:10px;
+  border-bottom:1px solid #202833;
+  gap:10px;
+}
+
+.analysis-item:last-child{
+  border:0;
+  padding-bottom:0;
+}
+
+.analysis-item span{
+  font-size:11px;
+  color:var(--muted);
+}
+
+.analysis-item strong{
+  font-size:11px;
+  text-align:right;
+}
+
+.tag{
+  padding:5px 8px;
+  border-radius:5px;
+  background:#1d2631;
+  font-size:10px;
+}
+
+/* SCANNER TABLE */
+
+.table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:620px;
+}
+
+th,td{
+  padding:13px 12px;
+  text-align:left;
+  border-bottom:1px solid #202833;
+  font-size:11px;
+}
+
+th{
+  color:var(--muted);
+  background:#121923;
+  font-weight:500;
+}
+
+tr:last-child td{border-bottom:0}
+
+tbody tr:hover{background:#151c26}
+
+.pill{
+  padding:5px 8px;
+  border-radius:5px;
+  background:#202731;
+  color:#b4bfce;
+  font-size:10px;
+}
+
+.pill.buy{background:#10251e;color:var(--green)}
+.pill.sell{background:#28151b;color:var(--red)}
+.pill.wait{background:#272115;color:var(--gold2)}
+
+/* STRATEGY */
+
+.strategy-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.strategy-card h4{
+  font-size:13px;
+  margin-bottom:9px;
+  color:var(--gold2);
+}
+
+.strategy-card p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.strategy-card ul{
+  margin:10px 0 0 17px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+/* BUTTONS */
+
+.action-btn{
+  background:#1b222c;
+  color:var(--text);
+  border:1px solid #303b48;
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:11px;
+}
+
+.action-btn:hover{
+  border-color:var(--gold);
+  color:var(--gold2);
+}
+
+.footer{
+  border-top:1px solid var(--border);
+  margin-top:30px;
+  padding:20px 0;
+  color:#687587;
+  font-size:10px;
+  text-align:center;
+  line-height:1.7;
+}
+
+/* MOBILE */
+
+@media(max-width:950px){
+  .sidebar{width:200px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .market-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:700px){
+  .app{display:block}
+  .sidebar{
+    width:100%;
+    height:auto;
+    padding:12px;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+  }
+  .brand{padding:0 4px 10px}
+  .sidebar .nav-label,
+  .sidebar-bottom{display:none}
+  .nav-list{
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+    padding-bottom:3px;
+  }
+  .nav-btn{
+    width:auto;
+    flex-shrink:0;
+    padding:10px 12px;
+    margin:0;
+    font-size:11px;
+  }
+  .nav-icon{font-size:14px}
+  .main{padding:16px}
+  .topbar h2{font-size:20px}
+  .status{font-size:9px;padding:7px 9px}
+  .stats-grid{gap:9px}
+  .card{padding:13px}
+  .stat-value{font-size:21px}
+  .market-grid{gap:9px}
+  .market-price{font-size:18px}
+  .analysis-grid{grid-template-columns:1fr}
+  .strategy-grid{grid-template-columns:1fr}
+  .section-heading{margin-top:22px}
+  .chart-placeholder{height:220px}
+}
+
+@media(max-width:380px){
+  .main{padding:12px}
+  .stat-value{font-size:18px}
+  .market-price{font-size:16px}
+  .nav-btn{padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <h1>ATHENA</h1>
+      <p>TRADING INTELLIGENCE</p>
+    </div>
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+
+  <div class="nav-list">
+    <button class="nav-btn active" onclick="showSection('dashboard',this)">
+      <span class="nav-icon">◈</span> Dashboard
+    </button>
+
+    <button class="nav-btn" onclick="showSection('scanner',this)">
+      <span class="nav-icon">⌕</span> Market Scanner
+    </button>
+
+    <button class="nav-btn" onclick="showSection('analysis',this)">
+      <span class="nav-icon">◉</span> Analysis
+    </button>
+
+    <button class="nav-btn" onclick="showSection('signals',this)">
+      <span class="nav-icon">↗</span> Signals
+    </button>
+
+    <button class="nav-btn" onclick="showSection('strategy',this)">
+      <span class="nav-icon">⌘</span> Strategy
+    </button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <strong>ATHENA CORE V1</strong>
+    <p>Market analysis engine interface. Broker connection not yet active.</p>
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <h2 id="page-title">Dashboard</h2>
+      <p>Multi-timeframe market intelligence</p>
+    </div>
+
+    <div class="status">
+      ● DEMO MODE
+    </div>
+  </header>
+
+  <div class="demo-banner">
+    ⚠ DEMO DATA — Prices, scores and analysis displayed below are illustrative.
+    ATHENA is not connected to your broker or live market data yet.
+  </div>
+
+  <!-- DASHBOARD -->
+  <section class="section active" id="dashboard">
+
+    <div class="grid stats-grid">
+
+      <div class="card">
+        <div class="stat-title">MARKETS WATCHED</div>
+        <div class="stat-value">9</div>
+        <div class="stat-sub">Gold, Silver & Forex</div>
+      </div>
+
+      <div class="card">
+        <div class="stat-title">ACTIVE SIGNALS</div>
+        <div class="stat-value gold-text">0</div>
+        <div class="stat-sub">No live signals</div>
+      </div>
+
+      <div class="card">
+        <div class="stat-title">ENGINE STATUS</div>
+        <div class="stat-value blue-text">OFFLINE</div>
+        <div class="stat-sub">Awaiting broker data</div>
+      </div>
+
+      <div class="card">
+        <div class="stat-title">TRADING MODE</div>
+        <div class="stat-value green-text">MANUAL</div>
+        <div class="stat-sub">No automatic execution</div>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+      <div>
+        <h3>Markets Overview</h3>
+        <p>Tap a market to analyse it</p>
+      </div>
+
+      <button class="action-btn" onclick="showSection('scanner')">
+        Open Scanner →
+      </button>
+    </div>
+
+    <div class="grid market-grid" id="market-cards"></div>
+
+    <div class="section-heading">
+      <div>
+        <h3>Selected Market Analysis</h3>
+        <p>Strategy framework overview</p>
+      </div>
+    </div>
+
+    <div class="grid analysis-grid">
+
+      <div class="card">
+        <div class="panel-title">
+          <h3 id="overview-symbol">XAUUSD</h3>
+          <select class="select" id="overview-tf" onchange="setTimeframe(this.value)">
+            <option>M5</option>
+            <option selected>M15</option>
+            <option>M30</option>
+            <option>H1</option>
+            <option>H4</option>
+            <option>D1</option>
+          </select>
+        </div>
+
+        <div class="chart-placeholder">
+          <svg viewBox="0 0 700 260" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#d8b45a" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#d8b45a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <path d="M0 190 L35 175 L65 188 L100 140 L130 158 L160 120 L190 135 L220 100 L250 135 L280 110 L310 125 L340 85 L370 105 L400 70 L430 95 L460 55 L490 75 L520 42 L550 65 L580 35 L610 60 L650 25 L700 40 L700 260 L0 260 Z"
+            fill="url(#area)"/>
+
+            <path d="M0 190 L35 175 L65 188 L100 140 L130 158 L160 120 L190 135 L220 100 L250 135 L280 110 L310 125 L340 85 L370 105 L400 70 L430 95 L460 55 L490 75 L520 42 L550 65 L580 35 L610 60 L650 25 L700 40"
+            fill="none" stroke="#d8b45a" stroke-width="2"/>
+          </svg>
+
+          <div class="chart-label">ILLUSTRATIVE CHART</div>
+          <div class="chart-note">Not connected to real candles or broker prices</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">
+          <h3>Analysis Summary</h3>
+          <span class="tag">DEMO</span>
+        </div>
+
+        <div class="signal-box">
+          <div class="signal-header">
+            <span class="small-label">CURRENT DECISION</span>
+            <span class="signal-badge wait" id="overview-signal">WAIT</span>
+          </div>
+
+          <div class="signal-grid">
+            <div class="level">
+              <span>Entry</span>
+              <strong>—</strong>
+            </div>
+            <div class="level">
+              <span>Stop Loss</span>
+              <strong class="red-text">—</strong>
+            </div>
+            <div class="level">
+              <span>Take Profit 1</span>
+              <strong class="green-text">—</strong>
+            </div>
+            <div class="level">
+              <span>Risk / Reward</span>
+              <strong>—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="score-container">
+          <div class="score-head">
+            <span>Setup score</span>
+            <strong>— / 100</strong>
+          </div>
+          <div class="score-bar">
+            <div class="score-fill"></div>
+          </div>
+        </div>
+
+        <div class="analysis-list">
+          <div class="analysis-item">
+            <span>Higher timeframe bias</span>
+            <strong>Awaiting data</strong>
+          </div>
+          <div class="analysis-item">
+            <span>Market structure</span>
+            <strong>Awaiting data</strong>
+          </div>
+          <div class="analysis-item">
+            <span>Liquidity</span>
+            <strong>Awaiting data</strong>
+          </div>
+          <div class="analysis-item">
+            <span>Confirmation</span>
+            <strong>Awaiting data</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SCANNER -->
+  <section class="section" id="scanner">
+
+    <div class="section-heading">
+      <div>
+        <h3>Market Scanner</h3>
+        <p>Markets currently included in ATHENA</p>
+      </div>
+    </div>
+
+    <div class="grid market-grid" id="scanner-cards"></div>
+
+    <div class="section-heading">
+      <div>
+        <h3>Scanner Results</h3>
+        <p>Demo watchlist — not live trading signals</p>
+      </div>
+
+      <button class="action-btn" onclick="renderScanner()">
+        Refresh
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SYMBOL</th>
+            <th>BIAS</th>
+            <th>STRUCTURE</th>
+            <th>SETUP</th>
+            <th>DECISION</th>
+          </tr>
+        </thead>
+
+        <tbody id="scanner-table"></tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- ANALYSIS -->
+  <section class="section" id="analysis">
+
+    <div class="section-heading">
+      <div>
+        <h3>Chart Analysis</h3>
+        <p>Select market and timeframe</p>
+      </div>
+    </div>
+
+    <div class="card">
+
+      <div class="panel-title">
+        <select class="select" id="analysis-symbol" onchange="selectMarket(this.value)">
+        </select>
+
+        <select class="select" id="analysis-tf" onchange="setTimeframe(this.value)">
+          <option>M5</option>
+          <option selected>M15</option>
+          <option>M30</option>
+          <option>H1</option>
+          <option>H4</option>
+          <option>D1</option>
+        </select>
+      </div>
+
+      <div class="chart-placeholder">
+        <svg viewBox="0 0 700 260" preserveAspectRatio="none">
+          <path d="M0 190 L35 175 L65 188 L100 140 L130 158 L160 120 L190 135 L220 100 L250 135 L280 110 L310 125 L340 85 L370 105 L400 70 L430 95 L460 55 L490 75 L520 42 L550 65 L580 35 L610 60 L650 25 L700 40"
+          fill="none" stroke="#d8b45a" stroke-width="2"/>
+        </svg>
+        <div class="chart-label" id="chart-market-label">XAUUSD / M15</div>
+        <div class="chart-note">Illustration only. Real chart feed not connected.</div>
+      </div>
+
+      <div class="section-heading">
+        <h3>Timeframe Roles</h3>
+      </div>
+
+      <div class="grid strategy-grid">
+
+        <div class="card strategy-card">
+          <h4>D1 — Major Direction</h4>
+          <p>Identify the broader trend, major highs/lows and key support/resistance.</p>
+        </div>
+
+        <div class="card strategy-card">
+          <h4>H4 — Main Bias</h4>
+          <p>Determine bullish, bearish or ranging structure and establish directional bias.</p>
+        </div>
+
+        <div class="card strategy-card">
+          <h4>H1 — Zones & Liquidity</h4>
+          <p>Mark order blocks, FVGs, supply/demand, premium/discount and liquidity targets.</p>
+        </div>
+
+        <div class="card strategy-card">
+          <h4>M15 — Confirmation</h4>
+          <p>Wait for displacement and a confirmed break or change of market structure.</p>
+        </div>
+
+        <div class="card strategy-card">
+          <h4>M5 — Entry Refinement</h4>
+          <p>Refine entry around a confirmed retest, pullback or FVG.</p>
+        </div>
+
+        <div class="card strategy-card">
+          <h4>M1 — Optional Precision</h4>
+          <p>Optional execution refinement only. Never use M1 alone to determine the overall signal.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SIGNALS -->
+  <section class="section" id="signals">
+
+    <div class="section-heading">
+      <div>
+        <h3>Signals & Trade Levels</h3>
+        <p>Signal output format — live generation not yet activated</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="panel-title">
+        <h3>Signal Template</h3>
+        <span class="signal-badge wait">WAIT</span>
+      </div>
+
+      <div class="signal-grid">
+
+        <div class="level">
+          <span>Symbol</span>
+          <strong id="signal-symbol">XAUUSD</strong>
+        </div>
+
+        <div class="level">
+          <span>Direction</span>
+          <strong>WAIT</strong>
+        </div>
+
+        <div class="level">
+          <span>Entry Zone</span>
+          <strong>Not calculated</strong>
+        </div>
+
+        <div class="level">
+          <span>Stop Loss</span>
+          <strong class="red-text">Not calculated</strong>
+        </div>
+
+        <div class="level">
+          <span>TP1</span>
+          <strong class="green-text">Not calculated</strong>
+        </div>
+
+        <div class="level">
+          <span>TP2</span>
+          <strong class="green-text">Not calculated</strong>
+        </div>
+
+        <div class="level">
+          <span>TP3</span>
+          <strong class="green-text">Not calculated</strong>
+        </div>
+
+        <div class="level">
+          <span>Risk / Reward</span>
+          <strong>Not calculated</strong>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <h3>Signal Conditions</h3>
+      </div>
+
+      <div class="analysis-list">
+        <div class="analysis-item">
+          <span>Higher timeframe alignment</span>
+          <strong>Required</strong>
+        </div>
+        <div class="analysis-item">
+          <span>Liquidity sweep</span>
+          <strong>Required</strong>
+        </div>
+        <div class="analysis-item">
+          <span>Displacement</span>
+          <strong>Required</strong>
+        </div>
+        <div class="analysis-item">
+          <span>M15 structure confirmation</span>
+          <strong>Required</strong>
+        </div>
+        <div class="analysis-item">
+          <span>Risk / reward</span>
+          <strong>Minimum 1:2 target</strong>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STRATEGY -->
+  <section class="section" id="strategy">
+
+    <div class="section-heading">
+      <div>
+        <h3>ATHENA Strategy Engine</h3>
+        <p>Core logic planned for the analysis engine</p>
+      </div>
+    </div>
+
+    <div class="grid strategy-grid">
+
+      <div class="card strategy-card">
+        <h4>01 — Direction</h4>
+        <p>Determine D1 and H4 bias.</p>
+        <ul>
+          <li>Higher highs / higher lows</li>
+          <li>Lower highs / lower lows</li>
+          <li>Range identification</li>
+          <li>Trend transitions</li>
+        </ul>
+      </div>
+
+      <div class="card strategy-card">
+        <h4>02 — Area of Interest</h4>
+        <p>Identify meaningful price zones.</p>
+        <ul>
+          <li>H4 / H1 support & resistance</li>
+          <li>Order blocks</li>
+          <li>Fair Value Gaps</li>
+          <li>Premium / discount</li>
+          <li>Fibonacci retracement zones</li>
+        </ul>
+      </div>
+
+      <div class="card strategy-card">
+        <h4>03 — Liquidity</h4>
+        <p>Identify liquidity targets and stop hunts.</p>
+        <ul>
+          <li>Equal highs / equal lows</li>
+          <li>Previous day high / low</li>
+          <li>Previous session high / low</li>
+          <li>Sweep and reclaim</li>
+        </ul>
+      </div>
+
+      <div class="card strategy-card">
+        <h4>04 — Confirmation</h4>
+        <p>Do not enter simply because price touches a zone.</p>
+        <ul>
+          <li>Displacement</li>
+          <li>CHoCH</li>
+          <li>BOS</li>
+          <li>Candle-close confirmation</li>
+        </ul>
+      </div>
+
+      <div class="card strategy-card">
+        <h4>05 — Entry</h4>
+        <p>Wait for an actual confirmed entry opportunity.</p>
+        <ul>
+          <li>Confirmation entry</li>
+          <li>FVG pullback</li>
+          <li>Retest entry</li>
+          <li>No chasing extended moves</li>
+        </ul>
+      </div>
+
+      <div class="card strategy-card">
+        <h4>06 — Risk Management</h4>
+        <p>Protect the account first.</p>
+        <ul>
+          <li>SL beyond invalidation</li>
+          <li>Volatility buffer</li>
+          <li>1–2% maximum risk preference</li>
+          <li>Minimum 1:2 RR filter</li>
+          <li>No martingale</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-heading">
+      <h3>Setup Scoring Framework</h3>
+    </div>
+
+    <div class="card">
+
+      <div class="analysis-list">
+        <div class="analysis-item">
+          <span>D1 / H4 trend alignment</span>
+          <strong>15 points</strong>
+        </div>
+
+        <div class="analysis-item">
+          <span>H1 zone quality</span>
+          <strong>15 points</strong>
+        </div>
+
+        <div class="analysis-item">
+          <span>Liquidity sweep</span>
+          <strong>15 points</strong>
+        </div>
+
+        <div class="analysis-item">
+          <span>Displacement</span>
+          <strong>15 points</strong>
+        </div>
+
+        <div class="analysis-item">
+          <span>M15 structure confirmation</span>
+          <strong>15 points</strong>
+        </div>
+
+        <div class="analysis-item">
+          <span>M5 entry confirmation</span>
+          <strong>10 points</strong>
+        </div>
+
+        <div class="analysis-item">
+          <span>Risk / reward quality</span>
+          <strong>10 points</strong>
+        </div>
+
+        <div class="analysis-item">
+          <span>Session / spread / volatility</span>
+          <strong>5 points</strong>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h3>Setup Classification</h3>
+      </div>
+
+      <div class="analysis-list">
+        <div class="analysis-item">
+          <span>85–100</span>
+          <strong class="green-text">A — Strong setup</strong>
+        </div>
+        <div class="analysis-item">
+          <span>75–84</span>
+          <strong class="blue-text">B — Valid setup</strong>
+        </div>
+        <div class="analysis-item">
+          <span>60–74</span>
+          <strong class="gold-text">C — Watchlist</strong>
+        </div>
+        <div class="analysis-item">
+          <span>Below 60</span>
+          <strong class="red-text">No trade</strong>
+        </div>
+      </div>
+
+      <p style="font-size:11px;color:var(--muted);margin-top:15px;line-height:1.7">
+        Scores represent setup quality criteria, not a predicted win percentage.
+        Mandatory confirmation, stop-loss validity and risk/reward rules
+        override the numerical score.
+      </p>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    ATHENA TRADING INTELLIGENCE · V1.0<br>
+    Decision-support tool only · No automatic trading · Demo interface<br>
+    Trading leveraged financial instruments involves substantial risk.
+  </footer>
+
+</main>
+</div>
+
+<script>
+
+/* ==========================================
+   ATHENA V1 — FRONTEND
+   DEMO DATA ONLY
+   ========================================== */
+
+const markets = [
+  {
+    name:"Gold",
+    symbol:"XAUUSD",
+    price:"2,650.00",
+    change:"+0.42%",
+    direction:"up"
+  },
+  {
+    name:"Silver",
+    symbol:"XAGUSD",
+    price:"31.250",
+    change:"+0.18%",
+    direction:"up"
+  },
+  {
+    name:"EUR/USD",
+    symbol:"EURUSD",
+    price:"1.08420",
+    change:"+0.12%",
+    direction:"up"
+  },
+  {
+    name:"GBP/USD",
+    symbol:"GBPUSD",
+    price:"1.27100",
+    change:"-0.21%",
+    direction:"down"
+  },
+  {
+    name:"USD/JPY",
+    symbol:"USDJPY",
+    price:"149.500",
+    change:"+0.08%",
+    direction:"up"
+  },
+  {
+    name:"AUD/USD",
+    symbol:"AUDUSD",
+    price:"0.65400",
+    change:"-0.09%",
+    direction:"down"
+  },
+  {
+    name:"NZD/USD",
+    symbol:"NZDUSD",
+    price:"0.60100",
+    change:"+0.05%",
+    direction:"up"
+  },
+  {
+    name:"USD/CAD",
+    symbol:"USDCAD",
+    price:"1.36100",
+    change:"+0.11%",
+    direction:"up"
+  },
+  {
+    name:"GBP/JPY",
+    symbol:"GBPJPY",
+    price:"190.500",
+    change:"+0.30%",
+    direction:"up"
+  }
+];
+
+let selectedSymbol = "XAUUSD";
+let selectedTimeframe = "M15";
+
+/* Navigation */
+
+function showSection(id,button){
+
+  document.querySelectorAll(".section").forEach(section=>{
+    section.classList.remove("active");
+  });
+
+  const section=document.getElementById(id);
+
+  if(section) section.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  if(button){
+    button.classList.add("active");
+  }else{
+    const targetButton=[...document.querySelectorAll(".nav-btn")]
+      .find(btn=>btn.getAttribute("onclick")?.includes(id));
+
+    if(targetButton)targetButton.classList.add("active");
+  }
+
+  const titles={
+    dashboard:"Dashboard",
+    scanner:"Market Scanner",
+    analysis:"Chart Analysis",
+    signals:"Signals",
+    strategy:"Strategy Engine"
+  };
+
+  document.getElementById("page-title").textContent=titles[id]||"ATHENA";
+}
+
+/* Build market cards */
+
+function createMarketCard(market){
+
+  const isSelected=market.symbol===selectedSymbol;
+
+  const directionClass=market.direction==="up"
+    ?"green-text"
+    :"red-text";
+
+  return `
+    <div class="card market-card ${isSelected?"selected":""}"
+      onclick="selectMarket('${market.symbol}')">
+
+      <div class="market-name">
+        ${market.name}
+        <span class="tag">DEMO</span>
+      </div>
+
+      <div class="market-symbol">${market.symbol}</div>
+
+      <div class="market-price">${market.price}</div>
+
+      <div class="market-change ${directionClass}">
+        ${market.change}
+      </div>
+
+      <svg class="mini-chart" viewBox="0 0 200 45">
+        <path d="M0 30 L20 24 L40 32 L60 17 L80 22 L100 10 L120 20 L140 8 L160 15 L180 6 L200 12"
+        fill="none"
+        stroke="${market.direction==="up"?"#28d89a":"#ff5c70"}"
+        stroke-width="2"/>
+      </svg>
+
+    </div>
+  `;
+}
+
+function renderMarkets(){
+
+  const cards=markets.map(createMarketCard).join("");
+
+  document.getElementById("market-cards").innerHTML=cards;
+
+  document.getElementById("scanner-cards").innerHTML=cards;
+}
+
+/* Market selection */
+
+function selectMarket(symbol){
+
+  selectedSymbol=symbol;
+
+  const market=markets.find(m=>m.symbol===symbol);
+
+  if(!market)return;
+
+  document.getElementById("overview-symbol").textContent=symbol;
+  document.getElementById("signal-symbol").textContent=symbol;
+  document.getElementById("chart-market-label").textContent=
+    symbol+" / "+selectedTimeframe;
+
+  const analysisSelect=document.getElementById("analysis-symbol");
+
+  if(analysisSelect){
+    analysisSelect.value=symbol;
+  }
+
+  renderMarkets();
+
+  showSection("analysis");
+}
+
+/* Timeframe */
+
+function setTimeframe(timeframe){
+
+  selectedTimeframe=timeframe;
+
+  document.getElementById("overview-tf").value=timeframe;
+  document.getElementById("analysis-tf").value=timeframe;
+
+  document.getElementById("chart-market-label").textContent=
+    selectedSymbol+" / "+timeframe;
+}
+
+/* Scanner */
+
+function renderScanner(){
+
+  const tbody=document.getElementById("scanner-table");
+
+  tbody.innerHTML=markets.map(market=>{
+
+    const bias="UNCONFIRMED";
+    const structure="Awaiting data";
+    const score="—";
+    const decision="WAIT";
+
+    return `
+      <tr onclick="selectMarket('${market.symbol}')"
+          style="cursor:pointer">
+
+        <td>
+          <strong>${market.symbol}</strong>
+        </td>
+
+        <td>
+          <span class="pill wait">${bias}</span>
+        </td>
+
+        <td>${structure}</td>
+
+        <td>${score}</td>
+
+        <td>
+          <span class="pill wait">${decision}</span>
+        </td>
+
+      </tr>
+    `;
+  }).join("");
+}
+
+/* Initialize symbol dropdown */
+
+function initializeSymbolDropdown(){
+
+  const dropdown=document.getElementById("analysis-symbol");
+
+  dropdown.innerHTML=markets.map(market=>`
+    <option value="${market.symbol}">
+      ${market.symbol}
+    </option>
+  `).join("");
+
+  dropdown.value=selectedSymbol;
+}
+
+/* Start */
+
+renderMarkets();
+renderScanner();
+initializeSymbolDropdown();
+
+</script>
+
+</body>
+</html>
